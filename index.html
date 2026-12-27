@@ -1,151 +1,523 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6b23662d0174086b3f1ede3395b18f2"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "f6b23662d0174086b3f1ede3395b18f2"}'>
+</script>
+<!-- End Cloudflare Web Analytics -->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gordonia Up & Downsells Calculator</title>
-    <script>
-      const correctPassword = "777777";
 
-      if (sessionStorage.getItem("authenticated") !== "true") {
-        let userInput = prompt("נא להזין סיסמה כדי לגשת לאתר:");
-        
-        if (userInput === correctPassword) {
-          sessionStorage.setItem("authenticated", "true");
-        } else {
-          alert("סיסמה שגויה!");
-          window.location.href = "https://google.com";
+    <title>Gordonia Up & Downsells Calculator</title>
+
+    <!-- Heebo Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        const correctPassword = "777777";
+
+        if (sessionStorage.getItem("authenticated") !== "true") {
+            let userInput = prompt("נא להזין סיסמה כדי לגשת לאתר:");
+
+            if (userInput === correctPassword) {
+                sessionStorage.setItem("authenticated", "true");
+            } else {
+                alert("סיסמה שגויה!");
+                window.location.href = "https://google.com";
+            }
         }
-      }
     </script>
+
     <style>
+
+        /* ==============================
+           GORDONIA COLOR THEME
+        ============================== */
+
+        :root {
+            --bg-container: transparent;
+            --bg: #904130;
+            --bg-submit: #BB7D33;
+            --bg-shadow: none;
+            --border-submit: #BB7D33;
+            --color-submit: #fff;
+            --hover-submit: #fff;
+            --hover-submit-color: #BB7D33;
+            --hover-submit-border: #BB7D33;
+            --hover: #BB7D33;
+
+            --text: #fff;
+            --sub-text: #fff;
+            --text-out: #fff;
+
+            --border-color: transparent;
+            --border-drop-select-color: #BB7D33;
+            --bg-property-color: transparent;
+
+            --selected: #A39378;
+            --arrows: #A39378;
+
+            --height: 48px;
+            --font: 'Heebo', sans-serif;
+            --font-eng: 'Heebo', sans-serif;
+
+            --white: #fff;
+            --black: #000;
+            --primary-text: #99231F;
+            --header-footer: #904130;
+            --accent-text: #EBE7DE;
+            --body-default: #EBE7DE;
+            --light-brown: #BB7D33;
+
+            --sb-fields-label-color: #fff;
+            --sb-fields-background-color: transparent;
+            --sb-fields-color: #fff;
+
+            --sb-drops-bg: #904130;
+            --sb-drops-color: #fff;
+            --sb-drops-fields-bg: #BEB7A3;
+            --sb-drops-fields-color: #000;
+
+            --sb-buttons-radius: 3px;
+            --sb-buttons-radius-inputs: 3px;
+            --sb-buttons-radius-dropdowns: 3px;
+
+            --sb-submit-bg: #BB7D33;
+            --sb-submit-bg-hover: #fff;
+            --sb-submit-color: #fff;
+            --sb-submit-color-hover: #BB7D33;
+        }
+
+
+        /* ==============================
+           GENERAL STYLE
+        ============================== */
+
         * {
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font);
         }
+
         body {
-            background-color: #EFECE6;
+            background-color: var(--body-default);
+
             display: flex;
             justify-content: center;
             align-items: center;
+
             min-height: 100vh;
+
             margin: 0;
             padding: 15px;
+
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 1.5;
+
+            overflow-x: hidden;
         }
+
+
+        /* ==============================
+           CALCULATOR CARD
+        ============================== */
+
         .calculator-card {
-            background: #ffffff;
+            background: var(--bg);
+
             padding: 24px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border-radius: 12px;
+
+            box-shadow:
+                0 12px 35px rgba(75, 36, 25, 0.14);
+
+            border: 1px solid rgba(255, 255, 255, 0.12);
+
             width: 100%;
             max-width: 480px;
         }
+
+
+        /* ==============================
+           TITLE
+        ============================== */
+
         h2 {
             margin-top: 0;
-            color: #1e293b;
+
+            color: var(--text);
+
             text-align: center;
+
             font-size: 20px;
+            font-weight: 600;
+
             margin-bottom: 20px;
+            padding-bottom: 17px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.25);
+
+            letter-spacing: 0.2px;
         }
+
+
+        /* ==============================
+           FORM GROUP
+        ============================== */
+
         .form-group {
             margin-bottom: 16px;
         }
+
         label {
             display: block;
+
             margin-bottom: 6px;
-            font-weight: 600;
-            color: #475569;
+
+            font-weight: 500;
+            color: var(--sb-fields-label-color);
+
             font-size: 14px;
         }
-        select, input {
+
+
+        /* ==============================
+           INPUTS & SELECTS
+        ============================== */
+
+        select,
+        input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
+            height: var(--height);
+
+            padding: 10px 12px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.55);
+
+            border-radius: var(--sb-buttons-radius-inputs);
+
             font-size: 16px;
+            font-weight: 400;
+
             outline: none;
-            background-color: #fff;
-            transition: border-color 0.2s;
+
+            color: var(--sb-fields-color);
+
+            background-color:
+                var(--sb-fields-background-color);
+
+            transition:
+                border-color 0.2s,
+                background-color 0.2s,
+                box-shadow 0.2s;
         }
-        select:focus, input:focus {
-            border-color: #2563eb;
+
+        select {
+            cursor: pointer;
+
+            appearance: none;
+            -webkit-appearance: none;
+
+            padding-left: 38px;
+
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+            background-size: 18px;
         }
+
+        select:hover,
+        input:hover {
+            background-color:
+                rgba(255, 255, 255, 0.05);
+
+            border-color:
+                rgba(255, 255, 255, 0.85);
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--light-brown);
+
+            background-color:
+                rgba(255, 255, 255, 0.07);
+
+            box-shadow:
+                0 0 0 3px rgba(187, 125, 51, 0.18);
+        }
+
+        select option {
+            background-color: var(--sb-drops-bg);
+
+            color: var(--white);
+
+            font-family: var(--font);
+        }
+
+        select option:checked {
+            background-color: var(--selected);
+            color: var(--white);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        input[type="number"] {
+            color-scheme: dark;
+        }
+
+
+        /* ==============================
+           ROOM TYPE INFORMATION
+        ============================== */
+
         .room-info {
             font-size: 12px;
-            color: #2563eb;
-            margin-top: 4px;
-            font-weight: 600;
+
+            color: var(--accent-text);
+
+            margin-top: 5px;
+
+            font-weight: 500;
         }
+
+
+        /* ==============================
+           DISCOUNT BUTTONS
+        ============================== */
+
         .discount-buttons {
             display: flex;
+
             gap: 8px;
+
             margin-top: 6px;
         }
+
         .btn-discount {
             flex: 1;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            border-radius: 8px;
+
+            min-width: 0;
+
+            padding: 10px 5px;
+
+            border: 1px solid var(--border-submit);
+
+            background: var(--bg-submit);
+
+            border-radius: var(--sb-buttons-radius);
+
             cursor: pointer;
-            font-weight: bold;
-            color: #334155;
+
+            font-weight: 500;
+
+            color: var(--color-submit);
+
             font-size: 14px;
-            transition: all 0.2s;
+
+            transition:
+                background-color 0.2s,
+                color 0.2s,
+                border-color 0.2s,
+                transform 0.2s;
         }
-        .btn-discount:hover, .btn-discount.active {
-            background-color: #2563eb;
-            color: white;
-            border-color: #2563eb;
+
+        .btn-discount:hover {
+            background-color: var(--hover-submit);
+
+            color: var(--hover-submit-color);
+
+            border-color: var(--hover-submit-border);
         }
+
+        .btn-discount.active {
+            background-color: var(--selected);
+
+            color: var(--white);
+
+            border-color: var(--selected);
+
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-discount:active {
+            transform: scale(0.97);
+        }
+
+        .btn-discount:focus-visible {
+            outline: 2px solid var(--accent-text);
+            outline-offset: 3px;
+        }
+
+
+        /* ==============================
+           RESULT BOX
+        ============================== */
+
         .result-box {
             margin-top: 20px;
+
             padding: 18px;
-            border-radius: 14px;
+
+            border-radius: 6px;
+
             text-align: center;
+
             transition: all 0.3s ease;
         }
+
+
+        /* ==============================
+           UPSELL RESULT
+        ============================== */
+
         .result-box.upsell {
-            background: #f0f9ff;
-            border: 1px solid #bae6fd;
+            background: var(--accent-text);
+
+            border: 1px solid var(--selected);
+
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.06);
         }
+
+        .upsell .price-label {
+            color: var(--bg);
+        }
+
+        .upsell .final-price {
+            color: var(--bg);
+        }
+
+
+        /* ==============================
+           DOWNSELL RESULT
+        ============================== */
+
         .result-box.downgrade {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
+            background: #F3E1DC;
+
+            border: 1px solid #C38A7C;
+
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.06);
         }
+
+        .downgrade .price-label {
+            color: var(--primary-text);
+        }
+
+        .downgrade .final-price {
+            color: var(--primary-text);
+        }
+
+
+        /* ==============================
+           PRICE TYPOGRAPHY
+        ============================== */
+
         .price-label {
             font-size: 14px;
-            font-weight: 600;
+
+            font-weight: 500;
+
             margin-bottom: 4px;
         }
-        .upsell .price-label { color: #0369a1; }
-        .downgrade .price-label { color: #991b1b; }
 
         .original-price {
             font-size: 15px;
+
             text-decoration: line-through;
-            color: #94a3b8;
+
+            color: #8D8270;
+
             margin-bottom: 4px;
+
+            font-weight: 400;
         }
+
         .final-price {
             font-size: 30px;
-            font-weight: bold;
+
+            font-weight: 700;
+
+            line-height: 1.4;
+
+            font-variant-numeric: tabular-nums;
+
+            direction: ltr;
         }
-        .upsell .final-price { color: #0284c7; }
-        .downgrade .final-price { color: #dc2626; }
+
+
+        /* ==============================
+           MOBILE RESPONSIVE
+        ============================== */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .calculator-card {
+                padding: 24px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            select,
+            input {
+                font-size: 16px;
+            }
+
+            .discount-buttons {
+                gap: 7px;
+            }
+
+            .btn-discount {
+                font-size: 14px;
+            }
+
+            .final-price {
+                font-size: 30px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
 <div class="calculator-card">
+
     <h2>מחשבון שדרוג ושנמוך לפי מספר חדר</h2>
-    
+
+
+    <!-- CURRENT ROOM -->
+
     <div class="form-group">
-        <label for="currentRoomNum">מספר חדר נוכחי:</label>
+
+        <label for="currentRoomNum">
+            מספר חדר נוכחי:
+        </label>
+
         <select id="currentRoomNum" onchange="calculatePrice()">
+
             <option value="">-- בחר מספר חדר --</option>
+
             <option value="1">חדר 1</option>
             <option value="2">חדר 2</option>
             <option value="3">חדר 3</option>
@@ -186,14 +558,26 @@
             <option value="38">חדר 38</option>
             <option value="39">חדר 39</option>
             <option value="40">חדר 40</option>
+
         </select>
+
         <div id="currentRoomType" class="room-info"></div>
+
     </div>
 
+
+    <!-- TARGET ROOM -->
+
     <div class="form-group">
-        <label for="targetRoomNum">מספר חדר מבוקש:</label>
+
+        <label for="targetRoomNum">
+            מספר חדר מבוקש:
+        </label>
+
         <select id="targetRoomNum" onchange="calculatePrice()">
+
             <option value="">-- בחר מספר חדר --</option>
+
             <option value="1">חדר 1</option>
             <option value="2">חדר 2</option>
             <option value="3">חדר 3</option>
@@ -234,156 +618,513 @@
             <option value="38">חדר 38</option>
             <option value="39">חדר 39</option>
             <option value="40">חדר 40</option>
+
         </select>
+
         <div id="targetRoomType" class="room-info"></div>
+
     </div>
 
+
+    <!-- NUMBER OF NIGHTS -->
+
     <div class="form-group">
-        <label for="nightsCount">מספר לילות:</label>
-        <input type="number" id="nightsCount" min="1" value="1" oninput="calculatePrice()">
+
+        <label for="nightsCount">
+            מספר לילות:
+        </label>
+
+        <input
+            type="number"
+            id="nightsCount"
+            min="1"
+            value="1"
+            oninput="calculatePrice()">
+
     </div>
+
+
+    <!-- DISCOUNT SECTION -->
 
     <div id="discountSection" class="form-group">
-        <label>אחוזי הנחה מהירים (בשדרוג):</label>
+
+        <label>
+            אחוזי הנחה מהירים (בשדרוג):
+        </label>
+
         <div class="discount-buttons">
-            <button class="btn-discount active" onclick="setDiscount(0, this)">0%</button>
-            <button class="btn-discount" onclick="setDiscount(10, this)">10%</button>
-            <button class="btn-discount" onclick="setDiscount(20, this)">20%</button>
-            <button class="btn-discount" onclick="setDiscount(50, this)">50%</button>
+
+            <button
+                class="btn-discount active"
+                onclick="setDiscount(0, this)">
+                0%
+            </button>
+
+            <button
+                class="btn-discount"
+                onclick="setDiscount(10, this)">
+                10%
+            </button>
+
+            <button
+                class="btn-discount"
+                onclick="setDiscount(20, this)">
+                20%
+            </button>
+
+            <button
+                class="btn-discount"
+                onclick="setDiscount(50, this)">
+                50%
+            </button>
+
         </div>
-        <label for="customDiscount" style="margin-top: 10px;">או הזן אחוז הנחה מותאם אישית (%):</label>
-        <input type="number" id="customDiscount" min="0" max="100" value="0" oninput="onCustomDiscountChange(this.value)">
+
+        <label for="customDiscount" style="margin-top: 10px;">
+            או הזן אחוז הנחה מותאם אישית (%):
+        </label>
+
+        <input
+            type="number"
+            id="customDiscount"
+            min="0"
+            max="100"
+            value="0"
+            oninput="onCustomDiscountChange(this.value)">
+
     </div>
+
+
+    <!-- FINAL RESULT -->
 
     <div id="resultBox" class="result-box upsell">
-        <div id="priceLabel" class="price-label">מחיר שדרוג סופי לחיוב:</div>
-        <div id="originalPrice" class="original-price" style="display:none;">₪ 0</div>
-        <div id="finalPrice" class="final-price">₪ 0</div>
+
+        <div id="priceLabel" class="price-label">
+            מחיר שדרוג סופי לחיוב:
+        </div>
+
+        <div
+            id="originalPrice"
+            class="original-price"
+            style="display:none;">
+            ₪ 0
+        </div>
+
+        <div id="finalPrice" class="final-price">
+            ₪ 0
+        </div>
+
     </div>
+
 </div>
 
+
 <script>
+
+    /* ==============================
+       ROOM MAPPING
+    ============================== */
+
     const roomMapping = {
-        1: "JS-SPMV", 2: "JS-SPMV", 3: "JS-SPMV", 4: "JS-SPMV",
-        5: "JS-PPLTLPMV", 8: "JS-PPLTLPMV",
-        6: "JS-PPLTMV", 7: "JS-PPLTMV",
-        9: "JS-PPGV", 10: "JS-PPGV", 11: "JS-PPGV", 12: "JS-PPGV", 13: "JS-PPGV", 16: "JS-PPGV",
+
+        1: "JS-SPMV",
+        2: "JS-SPMV",
+        3: "JS-SPMV",
+        4: "JS-SPMV",
+
+        5: "JS-PPLTLPMV",
+        8: "JS-PPLTLPMV",
+
+        6: "JS-PPLTMV",
+        7: "JS-PPLTMV",
+
+        9: "JS-PPGV",
+        10: "JS-PPGV",
+        11: "JS-PPGV",
+        12: "JS-PPGV",
+        13: "JS-PPGV",
+        16: "JS-PPGV",
+
         14: "ExclusiveS",
+
         15: "Premium Su",
-        17: "JS-PPUT", 18: "JS-PPUT", 19: "JS-PPUT", 20: "JS-PPUT", 21: "JS-PPUT",
-        22: "JS-PPJMV", 23: "JS-PPJMV",
+
+        17: "JS-PPUT",
+        18: "JS-PPUT",
+        19: "JS-PPUT",
+        20: "JS-PPUT",
+        21: "JS-PPUT",
+
+        22: "JS-PPJMV",
+        23: "JS-PPJMV",
+
         24: "ExclusJMV",
-        25: "JS-PPPrGard", 26: "JS-PPPrGard", 27: "JS-PPPrGard",
-        28: "JuniorSMV", 29: "JuniorSMV", 30: "JuniorSMV", 31: "JuniorSMV", 32: "JuniorSMV",
-        33: "JuniorSMV", 34: "JuniorSMV", 35: "JuniorSMV", 36: "JuniorSMV", 38: "JuniorSMV", 39: "JuniorSMV", 40: "JuniorSMV",
+
+        25: "JS-PPPrGard",
+        26: "JS-PPPrGard",
+        27: "JS-PPPrGard",
+
+        28: "JuniorSMV",
+        29: "JuniorSMV",
+        30: "JuniorSMV",
+        31: "JuniorSMV",
+        32: "JuniorSMV",
+        33: "JuniorSMV",
+        34: "JuniorSMV",
+        35: "JuniorSMV",
+        36: "JuniorSMV",
+        38: "JuniorSMV",
+        39: "JuniorSMV",
+        40: "JuniorSMV",
+
         37: "ExclusivRT"
     };
 
+
+    /* ==============================
+       UPSELL PRICE MATRIX
+    ============================== */
+
     const upsellMatrix = {
-        "JS-SPMV": {"JuniorSMV": 400},
-        "JS-PPGV": {"JuniorSMV": 950, "JS-SPMV": 550},
-        "JS-PPUT": {"JuniorSMV": 950, "JS-SPMV": 550, "JS-PPGV": 0},
-        "JS-PPJMV": {"JuniorSMV": 1150, "JS-SPMV": 750, "JS-PPGV": 200, "JS-PPUT": 200},
-        "JS-PPPrGard": {"JuniorSMV": 1150, "JS-SPMV": 750, "JS-PPGV": 200, "JS-PPUT": 200, "JS-PPJMV": 0},
-        "Premium Su": {"JuniorSMV": 1150, "JS-SPMV": 750, "JS-PPGV": 200, "JS-PPUT": 200, "JS-PPJMV": 0, "JS-PPPrGard": 0},
-        "JS-PPLTMV": {"JuniorSMV": 1350, "JS-SPMV": 950, "JS-PPGV": 400, "JS-PPUT": 400, "JS-PPJMV": 200, "JS-PPPrGard": 200, "Premium Su": 200},
-        "JS-PPLTLPMV": {"JuniorSMV": 1550, "JS-SPMV": 1150, "JS-PPGV": 600, "JS-PPUT": 600, "JS-PPJMV": 400, "JS-PPPrGard": 400, "Premium Su": 400, "JS-PPLTMV": 200},
-        "ExclusiveS": {"JuniorSMV": 2850, "JS-SPMV": 2450, "JS-PPGV": 1900, "JS-PPUT": 1900, "JS-PPJMV": 1700, "JS-PPPrGard": 1700, "Premium Su": 1700, "JS-PPLTMV": 1500, "JS-PPLTLPMV": 1300},
-        "ExclusJMV": {"JuniorSMV": 3050, "JS-SPMV": 2650, "JS-PPGV": 2100, "JS-PPUT": 2100, "JS-PPJMV": 1900, "JS-PPPrGard": 1900, "Premium Su": 1900, "JS-PPLTMV": 1700, "JS-PPLTLPMV": 200, "ExclusiveS": 200},
-        "ExclusivRT": {"JuniorSMV": 3600, "JS-SPMV": 3200, "JS-PPGV": 2650, "JS-PPUT": 2650, "JS-PPJMV": 2450, "JS-PPPrGard": 2450, "Premium Su": 2450, "JS-PPLTMV": 2250, "JS-PPLTLPMV": 550, "ExclusiveS": 750, "ExclusJMV": 550}
+
+        "JS-SPMV": {
+            "JuniorSMV": 400
+        },
+
+        "JS-PPGV": {
+            "JuniorSMV": 950,
+            "JS-SPMV": 550
+        },
+
+        "JS-PPUT": {
+            "JuniorSMV": 950,
+            "JS-SPMV": 550,
+            "JS-PPGV": 0
+        },
+
+        "JS-PPJMV": {
+            "JuniorSMV": 1150,
+            "JS-SPMV": 750,
+            "JS-PPGV": 200,
+            "JS-PPUT": 200
+        },
+
+        "JS-PPPrGard": {
+            "JuniorSMV": 1150,
+            "JS-SPMV": 750,
+            "JS-PPGV": 200,
+            "JS-PPUT": 200,
+            "JS-PPJMV": 0
+        },
+
+        "Premium Su": {
+            "JuniorSMV": 1150,
+            "JS-SPMV": 750,
+            "JS-PPGV": 200,
+            "JS-PPUT": 200,
+            "JS-PPJMV": 0,
+            "JS-PPPrGard": 0
+        },
+
+        "JS-PPLTMV": {
+            "JuniorSMV": 1350,
+            "JS-SPMV": 950,
+            "JS-PPGV": 400,
+            "JS-PPUT": 400,
+            "JS-PPJMV": 200,
+            "JS-PPPrGard": 200,
+            "Premium Su": 200
+        },
+
+        "JS-PPLTLPMV": {
+            "JuniorSMV": 1550,
+            "JS-SPMV": 1150,
+            "JS-PPGV": 600,
+            "JS-PPUT": 600,
+            "JS-PPJMV": 400,
+            "JS-PPPrGard": 400,
+            "Premium Su": 400,
+            "JS-PPLTMV": 200
+        },
+
+        "ExclusiveS": {
+            "JuniorSMV": 2850,
+            "JS-SPMV": 2450,
+            "JS-PPGV": 1900,
+            "JS-PPUT": 1900,
+            "JS-PPJMV": 1700,
+            "JS-PPPrGard": 1700,
+            "Premium Su": 1700,
+            "JS-PPLTMV": 1500,
+            "JS-PPLTLPMV": 1300
+        },
+
+        "ExclusJMV": {
+            "JuniorSMV": 3050,
+            "JS-SPMV": 2650,
+            "JS-PPGV": 2100,
+            "JS-PPUT": 2100,
+            "JS-PPJMV": 1900,
+            "JS-PPPrGard": 1900,
+            "Premium Su": 1900,
+            "JS-PPLTMV": 1700,
+            "JS-PPLTLPMV": 200,
+            "ExclusiveS": 200
+        },
+
+        "ExclusivRT": {
+            "JuniorSMV": 3600,
+            "JS-SPMV": 3200,
+            "JS-PPGV": 2650,
+            "JS-PPUT": 2650,
+            "JS-PPJMV": 2450,
+            "JS-PPPrGard": 2450,
+            "Premium Su": 2450,
+            "JS-PPLTMV": 2250,
+            "JS-PPLTLPMV": 550,
+            "ExclusiveS": 750,
+            "ExclusJMV": 550
+        }
+
     };
 
-    
+
+    /* ==============================
+       DISCOUNT EXCEPTIONS
+    ============================== */
+
     const discountExceptions = {
-        "JS-SPMV": {"JuniorSMV": 250} 
+
+        "JS-SPMV": {
+            "JuniorSMV": 250
+        }
+
     };
+
 
     let currentDiscount = 0;
 
+
+    /* ==============================
+       SET DISCOUNT
+    ============================== */
+
     function setDiscount(val, btn) {
+
         currentDiscount = val;
+
         document.getElementById('customDiscount').value = val;
-        document.querySelectorAll('.btn-discount').forEach(b => b.classList.remove('active'));
-        if(btn) btn.classList.add('active');
+
+        document.querySelectorAll('.btn-discount')
+            .forEach(b => b.classList.remove('active'));
+
+        if (btn) {
+            btn.classList.add('active');
+        }
+
         calculatePrice();
     }
+
+
+    /* ==============================
+       CUSTOM DISCOUNT
+    ============================== */
 
     function onCustomDiscountChange(val) {
+
         currentDiscount = parseFloat(val) || 0;
-        document.querySelectorAll('.btn-discount').forEach(b => b.classList.remove('active'));
+
+        document.querySelectorAll('.btn-discount')
+            .forEach(b => b.classList.remove('active'));
+
         calculatePrice();
     }
 
-    function calculatePrice() {
-        const fromNum = document.getElementById('currentRoomNum').value;
-        const toNum = document.getElementById('targetRoomNum').value;
-        const nights = parseInt(document.getElementById('nightsCount').value) || 1;
 
-        const currentTypeDiv = document.getElementById('currentRoomType');
-        const targetTypeDiv = document.getElementById('targetRoomType');
+    /* ==============================
+       CALCULATE PRICE
+    ============================== */
+
+    function calculatePrice() {
+
+        const fromNum =
+            document.getElementById('currentRoomNum').value;
+
+        const toNum =
+            document.getElementById('targetRoomNum').value;
+
+        const nights =
+            parseInt(document.getElementById('nightsCount').value) || 1;
+
+
+        const currentTypeDiv =
+            document.getElementById('currentRoomType');
+
+        const targetTypeDiv =
+            document.getElementById('targetRoomType');
+
 
         const from = roomMapping[fromNum];
+
         const to = roomMapping[toNum];
 
-        currentTypeDiv.innerText = from ? `סוג חדר: ${from}` : '';
-        targetTypeDiv.innerText = to ? `סוג חדר: ${to}` : '';
 
-        const resultBox = document.getElementById('resultBox');
-        const priceLabel = document.getElementById('priceLabel');
-        const discountSection = document.getElementById('discountSection');
+        currentTypeDiv.innerText =
+            from ? `סוג חדר: ${from}` : '';
+
+        targetTypeDiv.innerText =
+            to ? `סוג חדר: ${to}` : '';
+
+
+        const resultBox =
+            document.getElementById('resultBox');
+
+        const priceLabel =
+            document.getElementById('priceLabel');
+
+        const discountSection =
+            document.getElementById('discountSection');
+
 
         if (!from || !to || from === to) {
+
             resultBox.className = "result-box upsell";
-            priceLabel.innerText = "מחיר שדרוג סופי לחיוב:";
+
+            priceLabel.innerText =
+                "מחיר שדרוג סופי לחיוב:";
+
             discountSection.style.display = "block";
+
             updateUI(0, 0, false);
+
             return;
         }
 
-        if (upsellMatrix[to] && upsellMatrix[to][from] !== undefined) {
+
+        /* UPSELL */
+
+        if (
+            upsellMatrix[to] &&
+            upsellMatrix[to][from] !== undefined
+        ) {
+
             resultBox.className = "result-box upsell";
-            priceLabel.innerText = "מחיר שדרוג סופי לחיוב:";
+
+            priceLabel.innerText =
+                "מחיר שדרוג סופי לחיוב:";
+
             discountSection.style.display = "block";
 
-            let basePricePerNight = upsellMatrix[to][from];
-            let totalPrice = basePricePerNight * nights;
+
+            let basePricePerNight =
+                upsellMatrix[to][from];
+
+            let totalPrice =
+                basePricePerNight * nights;
+
             let discountedPrice;
 
-            if (currentDiscount === 50 && discountExceptions[to] && discountExceptions[to][from] !== undefined) {
-                discountedPrice = discountExceptions[to][from] * nights;
+
+            if (
+                currentDiscount === 50 &&
+                discountExceptions[to] &&
+                discountExceptions[to][from] !== undefined
+            ) {
+
+                discountedPrice =
+                    discountExceptions[to][from] * nights;
+
             } else {
-                discountedPrice = totalPrice - (totalPrice * (currentDiscount / 100));
+
+                discountedPrice =
+                    totalPrice -
+                    (totalPrice * (currentDiscount / 100));
             }
 
+
             updateUI(totalPrice, discountedPrice, true);
+
         }
-        else if (upsellMatrix[from] && upsellMatrix[from][to] !== undefined) {
+
+
+        /* DOWNSELL */
+
+        else if (
+            upsellMatrix[from] &&
+            upsellMatrix[from][to] !== undefined
+        ) {
+
             resultBox.className = "result-box downgrade";
-            priceLabel.innerText = "סכום להחזר לאורח (זיכוי):";
+
+            priceLabel.innerText =
+                "סכום להחזר לאורח (זיכוי):";
+
             discountSection.style.display = "none";
 
-            let refundPricePerNight = upsellMatrix[from][to];
-            let totalRefund = refundPricePerNight * nights;
+
+            let refundPricePerNight =
+                upsellMatrix[from][to];
+
+            let totalRefund =
+                refundPricePerNight * nights;
+
+
             updateUI(totalRefund, totalRefund, false);
-        } else {
-            document.getElementById('finalPrice').innerText = "לא זמין";
-            document.getElementById('originalPrice').style.display = "none";
+
         }
+
+
+        /* NOT AVAILABLE */
+
+        else {
+
+            document.getElementById('finalPrice').innerText =
+                "לא זמין";
+
+            document.getElementById('originalPrice').style.display =
+                "none";
+
+        }
+
     }
+
+
+    /* ==============================
+       UPDATE RESULT UI
+    ============================== */
 
     function updateUI(basePrice, finalPrice, isDiscountApplicable) {
-        const origElem = document.getElementById('originalPrice');
-        const finalElem = document.getElementById('finalPrice');
 
-        if (isDiscountApplicable && currentDiscount > 0 && basePrice > 0) {
-            origElem.innerText = `₪ ${basePrice.toLocaleString()}`;
+        const origElem =
+            document.getElementById('originalPrice');
+
+        const finalElem =
+            document.getElementById('finalPrice');
+
+
+        if (
+            isDiscountApplicable &&
+            currentDiscount > 0 &&
+            basePrice > 0
+        ) {
+
+            origElem.innerText =
+                `₪ ${basePrice.toLocaleString()}`;
+
             origElem.style.display = "block";
+
         } else {
+
             origElem.style.display = "none";
+
         }
 
-        finalElem.innerText = `₪ ${finalPrice.toLocaleString()}`;
+
+        finalElem.innerText =
+            `₪ ${finalPrice.toLocaleString()}`;
+
     }
+
 </script>
 
 </body>
